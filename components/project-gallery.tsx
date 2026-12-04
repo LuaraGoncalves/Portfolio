@@ -48,9 +48,9 @@ export function ProjectGallery({ initialProjects }: { initialProjects: Portfolio
   }
 
   return (
-    <section aria-labelledby="portfolio-title" className={styles.portfolio} id="portfolio">
-      <div className={styles.wrap}>
-        <h2 className={styles.sectionTitle} id="portfolio-title">Portfolio</h2>
+    <section aria-labelledby="portfolio-title" className={`${styles.wrap} ${styles.portfolio}`} id="portfolio">
+      <div>
+        <h2 className={styles.sectionTitle} id="portfolio-title"><mark>Projetos</mark></h2>
         <div className={styles.portfolioLayout}>
           <div aria-label="Filtrar projetos" className={styles.filters} role="group">
             {projectFilters.map(({ id, label }) => (
@@ -83,9 +83,7 @@ export function ProjectGallery({ initialProjects }: { initialProjects: Portfolio
             )}
           </div>
         </div>
-        <p aria-hidden="true" className={styles.portfolioNote}>— &nbsp; • • • &nbsp; —</p>
       </div>
-      <span aria-hidden="true" className={styles.sideLabel}>PORTFÓLIO</span>
     </section>
   );
 }

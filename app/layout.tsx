@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
 import { GeistMono } from "geist/font/mono";
 import { GeistSans } from "geist/font/sans";
+import { Fredoka } from "next/font/google";
 
 import { ThemeProvider } from "@/components/theme-provider";
 import { profile } from "@/lib/portfolio";
 import "./globals.css";
+
+const fredoka = Fredoka({ subsets: ["latin"], weight: ["500", "600", "700"], variable: "--font-display" });
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL;
 
@@ -56,10 +59,11 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="pt-BR" suppressHydrationWarning>
-      <body className={`${GeistSans.variable} ${GeistMono.variable}`}>
+      <body className={`${GeistSans.variable} ${GeistMono.variable} ${fredoka.variable}`}>
         <ThemeProvider
           attribute="class"
           defaultTheme="dark"
+          forcedTheme="dark"
           disableTransitionOnChange
         >
           {children}

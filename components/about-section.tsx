@@ -1,33 +1,63 @@
-import { Code2, Server } from "lucide-react";
+import Image from "next/image";
+import { MapPin } from "lucide-react";
 
-import { architecturePractices, profile, skillGroups } from "@/lib/portfolio";
+import { Sparkle } from "@/components/sparkle";
+import { architecturePractices, mainTools, profile, skillGroups } from "@/lib/portfolio";
 import styles from "./portfolio-home.module.css";
 
 export function AboutSection() {
   return (
-    <section aria-labelledby="about-title" className={styles.about} id="about">
-      <div className={styles.wrap}>
-        <h2 id="about-title">Sobre mim</h2>
-        <p className={styles.subtitle}>{profile.role} · estudante de Análise e Desenvolvimento de Sistemas</p>
-        <p className={styles.bio}>
-          Sou apaixonada por desenvolvimento de software, boas práticas e aprendizado contínuo.
-          Tenho foco em C#, ASP.NET Core, APIs REST, bancos relacionais e integração entre sistemas.
-          Também construo interfaces web com React, Next.js e Vue.js.
-        </p>
-        <h3 className={styles.skillsTitle}>Tecnologias</h3>
-        <div className={styles.skills} id="habilidades">
-          {skillGroups.flatMap((group) => group.items).map((skill, index) => (
-            <div className={styles.skill} key={skill}>
-              <span aria-hidden="true">{index < 4 ? <Server /> : <Code2 />}</span>{skill}
-            </div>
+    <>
+      <section aria-labelledby="about-title" className={`${styles.wrap} ${styles.aboutCard}`} id="about">
+        <div className={styles.photoFrame}>
+          {profile.photoUrl ? (
+            <Image alt={`Foto de ${profile.fullName}`} className={styles.photo} fill priority sizes="(max-width: 700px) 70vw, 300px" src={profile.photoUrl} />
+          ) : (
+            <span aria-label={`Iniciais de ${profile.fullName}`} role="img">{profile.name.slice(0, 2).toUpperCase()}</span>
+          )}
+          <Sparkle className={styles.photoSparkle} />
+        </div>
+
+        <div className={styles.aboutCopy}>
+          <h2 id="about-title"><mark>Oi! Eu sou a {profile.name}, {profile.role.charAt(0).toLowerCase() + profile.role.slice(1)}</mark></h2>
+          <p>
+            Para mim, desenvolver software é transformar ideias em soluções claras, acessíveis e confiáveis.
+            Gosto de entender o problema antes de escrever a primeira linha de código.
+          </p>
+          <p>
+            Tenho foco em C#, ASP.NET Core, APIs REST, bancos relacionais e integração entre sistemas.
+            Também construo interfaces web com React, Next.js e Vue.js. Sou estudante de Análise e
+            Desenvolvimento de Sistemas e estou sempre aprendendo algo novo.
+          </p>
+          <p className={styles.aboutLocation}><MapPin aria-hidden="true" /> {profile.location} · Disponível para projetos</p>
+
+          <h3><mark>Habilidades</mark></h3>
+          <p className={styles.skillLine} id="habilidades">
+            {skillGroups.map((group) => (
+              <span key={group.title}><strong>{group.title}:</strong> {group.items.join(", ")}. </span>
+            ))}
+          </p>
+        </div>
+      </section>
+
+      <section aria-labelledby="tools-title" className={`${styles.wrap} ${styles.tools}`}>
+        <div className={styles.toolsCopy}>
+          <h2 id="tools-title"><mark>Principais ferramentas</mark></h2>
+          <p>Desenvolvimento back-end com .NET e boas práticas de arquitetura.</p>
+          <p>Conhecimento de interfaces web modernas e bancos de dados relacionais.</p>
+          <ul className={styles.practiceList}>
+            {architecturePractices.map(({ label }) => <li key={label}>{label}</li>)}
+          </ul>
+        </div>
+        <ul aria-label="Ferramentas" className={styles.toolGrid}>
+          {mainTools.map((tool) => (
+            <li key={tool.name} style={{ "--tile": tool.color, "--tile-ink": tool.ink } as React.CSSProperties}>
+              <span aria-hidden="true">{tool.short}</span>
+              <small>{tool.name}</small>
+            </li>
           ))}
-        </div>
-        <div className={styles.practices}>
-          <h3>Práticas de engenharia</h3>
-          <ul>{architecturePractices.map(({ label }) => <li key={label}>{label}</li>)}</ul>
-        </div>
-      </div>
-      <span aria-hidden="true" className={styles.sideLabel}>SOBRE MIM</span>
-    </section>
+        </ul>
+      </section>
+    </>
   );
 }

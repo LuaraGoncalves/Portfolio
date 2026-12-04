@@ -1,30 +1,34 @@
 import Link from "next/link";
-import { Github, Linkedin, Mail, MapPin } from "lucide-react";
+import { Github, Linkedin, Mail, MapPin, Phone } from "lucide-react";
 
 import { ContactForm } from "@/components/contact-form";
+import { Sparkle } from "@/components/sparkle";
 import { profile } from "@/lib/portfolio";
 import styles from "./portfolio-home.module.css";
 
 export function ContactSection() {
+  const phone = profile.whatsappNumber.replace(/\D/g, "");
+
   return (
-    <section aria-labelledby="contact-title" className={styles.contact} id="contact">
-      <div className={styles.wrap}>
-        <h2 className={styles.sectionTitle} id="contact-title">Entre em contato</h2>
-        <div className={styles.contactCard}>
-          <div className={styles.contactInfo}>
-            <h3>Informações de contato</h3>
-            <Link className={styles.infoRow} href={`mailto:${profile.email}`}><Mail aria-hidden="true" />{profile.email}</Link>
-            <p className={styles.infoRow}><MapPin aria-hidden="true" />Disponível para trabalho remoto · {profile.location}</p>
-            <h3 className={styles.socialTitle}>Redes profissionais</h3>
-            <div className={styles.socialLinks}>
-              <Link href={profile.githubUrl} rel="noreferrer" target="_blank"><Github aria-hidden="true" />GitHub</Link>
-              <Link href={profile.linkedinUrl} rel="noreferrer" target="_blank"><Linkedin aria-hidden="true" />LinkedIn</Link>
-            </div>
+    <section aria-labelledby="contact-title" className={`${styles.wrap} ${styles.contact}`} id="contact">
+      <Sparkle className={styles.contactSparkle} />
+      <h2 className={styles.contactTitle} id="contact-title"><mark>Vamos conversar?</mark></h2>
+      <div className={styles.contactGrid}>
+        <div className={styles.contactInfo}>
+          <div>
+            <h3>Me encontre aqui</h3>
+            <Link className={styles.infoRow} href={profile.githubUrl} rel="noreferrer" target="_blank"><span className={styles.infoIcon}><Github aria-hidden="true" /></span>GitHub</Link>
+            <Link className={styles.infoRow} href={profile.linkedinUrl} rel="noreferrer" target="_blank"><span className={styles.infoIcon}><Linkedin aria-hidden="true" /></span>LinkedIn</Link>
           </div>
-          <ContactForm />
+          <div>
+            <h3>Como falar comigo</h3>
+            <Link className={styles.infoRow} href={`mailto:${profile.email}`}><span className={styles.infoIcon}><Mail aria-hidden="true" /></span>{profile.email}</Link>
+            {phone && <Link className={styles.infoRow} href={`https://wa.me/${phone}`} rel="noreferrer" target="_blank"><span className={styles.infoIcon}><Phone aria-hidden="true" /></span>{profile.whatsappNumber}</Link>}
+            <p className={styles.infoRow}><span className={styles.infoIcon}><MapPin aria-hidden="true" /></span>Trabalho remoto · {profile.location}</p>
+          </div>
         </div>
+        <ContactForm />
       </div>
-      <span aria-hidden="true" className={styles.sideLabel}>CONTATO</span>
     </section>
   );
 }
