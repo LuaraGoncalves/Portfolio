@@ -1,7 +1,5 @@
 # Design
 
-<!-- impeccable:design-schema 1 -->
-
 ## Visual World
 
 The portfolio follows the supplied charcoal and sand interface: a compact
