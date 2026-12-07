@@ -88,6 +88,14 @@ export const mainTools = [
   { name: "Vue.js", short: "Vue", color: "#35495e", ink: "#42b883" }
 ];
 
+export const courses = [
+  {
+    title: "Full Cycle 4.0 Juniors",
+    school: "Full Cycle",
+    url: "https://plataforma.fullcycle.com.br/courses/289d09f4-2182-4813-9ce0-dd6a8f6a5769/387/221"
+  }
+];
+
 export type PortfolioProject = {
   id: string;
   title: string;

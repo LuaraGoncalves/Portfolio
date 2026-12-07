@@ -423,3 +423,43 @@
   .nav a { padding: 4px 9px; }
   .nav .navTabActive { display: none; }
 }
+
+/* Cursos */
+.courses { margin-top: 22px; overflow: hidden; border-radius: 32px; padding: 40px; background: var(--panel); scroll-margin-top: 90px; }
+.courses .winBar { margin-bottom: 28px; }
+.coursesHead { margin-bottom: 24px; }
+.coursesHead .kicker { color: var(--yellow); }
+.coursesHead h2 { margin: 6px 0 0; font-family: var(--serif); font-size: clamp(26px, 3vw, 34px); font-weight: 400; }
+.courseList { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); gap: 20px; margin: 0; padding: 0; list-style: none; }
+.courseCard {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  border-radius: 18px;
+  padding: 20px 22px;
+  background:
+    radial-gradient(circle at 0 50%, var(--panel) 12px, transparent 13px),
+    radial-gradient(circle at 100% 50%, var(--panel) 12px, transparent 13px),
+    var(--cream);
+  color: var(--cream-ink);
+  box-shadow: 6px 6px 0 #0000004d;
+  transform: rotate(-1deg);
+  transition: transform .35s cubic-bezier(.2, 1.3, .4, 1);
+}
+.courseCard::after { content: ""; position: absolute; inset: 7px; border: 2px dashed #7b323655; border-radius: 13px; pointer-events: none; }
+.courseCard:hover { transform: rotate(0) translateY(-4px); }
+.courseIcon { display: grid; flex: 0 0 52px; width: 52px; height: 52px; place-items: center; border: 2px solid var(--cream-ink); border-radius: 50%; background: var(--wine); color: var(--cream); box-shadow: 2px 2px 0 var(--cream-ink); }
+.courseIcon svg { width: 24px; height: 24px; }
+.courseCard > div { flex: 1; min-width: 0; }
+.courseSchool { margin: 0; color: var(--wine); font-family: var(--script); font-size: 22px; font-weight: 700; line-height: 1; }
+.courseCard h3 { margin: 4px 0 0; font-family: var(--display); font-size: 20px; font-weight: 600; line-height: 1.25; }
+.courseLink { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 4px; flex: 0 0 auto; border: 2px solid var(--cream-ink); border-radius: 999px; padding: 4px 12px; background: var(--yellow); box-shadow: 2px 2px 0 var(--cream-ink); font-size: 13px; font-weight: 700; transition: transform .15s; }
+.courseLink:hover { transform: translate(-1px, -1px); }
+.courseLink svg { width: 14px; height: 14px; }
+.courseStar { position: absolute; top: -12px; right: 18px; width: 26px; color: var(--yellow); filter: drop-shadow(1px 1px 0 var(--cream-ink)); animation: twinkle 3.2s ease-in-out infinite; }
+
+@media (max-width: 600px) {
+  .courses { border-radius: 24px; padding: 26px 20px; }
+  .courseCard { flex-wrap: wrap; }
+}
