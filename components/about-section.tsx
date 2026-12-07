@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { BriefcaseBusiness, GraduationCap, MapPin } from "lucide-react";
+import { BriefcaseBusiness, MapPin } from "lucide-react";
 
 import { Sparkle } from "@/components/sparkle";
 import { PaperClip, WindowBar } from "@/components/window-bar";
@@ -28,7 +28,6 @@ export function AboutSection() {
           <h2 id="about-title"><mark>Oi! Eu sou a {profile.name}, {profile.role.charAt(0).toLowerCase() + profile.role.slice(1)}</mark></h2>
           <ul aria-label="Destaques" className={styles.badges}>
             <li><BriefcaseBusiness aria-hidden="true" /> Experiência profissional</li>
-            <li><GraduationCap aria-hidden="true" /> Análise e Desenvolvimento de Sistemas</li>
           </ul>
           <p>
             Para mim, desenvolver software é transformar ideias em soluções claras, acessíveis e confiáveis.
