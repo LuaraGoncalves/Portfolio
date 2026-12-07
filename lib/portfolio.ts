@@ -15,7 +15,7 @@ import {
 export const profile = {
   name: "Luara",
   fullName: "Luara",
-  role: "Desenvolvedora Back-End .NET",
+  role: "Desenvolvedora Back-End .NET e Java",
   photoUrl: "/projects/foto-perfil.jpg",
   email: "luara.goncalvesrocha@outlook.com",
   location: "Brasil",
@@ -76,8 +76,11 @@ export const skillGroups = [
 export const mainTools = [
   { name: "C#", short: "C#", color: "#9b4f96", ink: "#fff" },
   { name: ".NET", short: ".N", color: "#512bd4", ink: "#fff" },
+  { name: "Java", short: "Jv", color: "#e76f00", ink: "#fff" },
+  { name: "Spring Boot", short: "Sp", color: "#6db33f", ink: "#fff" },
   { name: "SQL Server", short: "SQL", color: "#cc2927", ink: "#fff" },
   { name: "PostgreSQL", short: "Pg", color: "#336791", ink: "#fff" },
+  { name: "MySQL", short: "My", color: "#00758f", ink: "#fff" },
   { name: "Docker", short: "Dk", color: "#2496ed", ink: "#fff" },
   { name: "Git", short: "Git", color: "#f05032", ink: "#fff" },
   { name: "React", short: "Re", color: "#20232a", ink: "#61dafb" },
@@ -112,7 +115,7 @@ export const architecturePractices = [
 ];
 
 export const stats = [
-  { value: "C# / .NET", label: "Foco principal" },
+  { value: "C# / .NET · Java", label: "Foco principal" },
   { value: "APIs REST", label: "Desenvolvimento back-end" },
   { value: "SQL", label: "Dados relacionais" },
   { value: "React / Vue", label: "Interfaces web" }

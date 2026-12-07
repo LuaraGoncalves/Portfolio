@@ -15,7 +15,7 @@ export default function OpenGraphImage() {
         <div style={{ color: "#d7bda0", fontSize: 42 }}>{profile.role}</div>
       </div>
       <div style={{ display: "flex", justifyContent: "space-between", borderTop: "2px solid #67636a", paddingTop: 26, color: "#c3bdc1", fontSize: 25 }}>
-        <span>C# · .NET · APIs · PostgreSQL</span>
+        <span>C# · .NET · Java · APIs · PostgreSQL</span>
         <span>{profile.githubUrl.replace("https://", "")}</span>
       </div>
     </div>,

@@ -3,6 +3,7 @@ import { Github, Linkedin, Mail, MapPin, Phone } from "lucide-react";
 
 import { ContactForm } from "@/components/contact-form";
 import { Sparkle } from "@/components/sparkle";
+import { WindowBar } from "@/components/window-bar";
 import { profile } from "@/lib/portfolio";
 import styles from "./portfolio-home.module.css";
 
@@ -10,7 +11,8 @@ export function ContactSection() {
   const phone = profile.whatsappNumber.replace(/\D/g, "");
 
   return (
-    <section aria-labelledby="contact-title" className={`${styles.wrap} ${styles.contact}`} id="contact">
+    <section aria-labelledby="contact-title" className={`${styles.wrap} ${styles.contact}`} data-reveal id="contact">
+      <WindowBar label="contato.msg" />
       <Sparkle className={styles.contactSparkle} />
       <h2 className={styles.contactTitle} id="contact-title"><mark>Vamos conversar?</mark></h2>
       <div className={styles.contactGrid}>

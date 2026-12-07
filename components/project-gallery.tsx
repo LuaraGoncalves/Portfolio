@@ -9,6 +9,7 @@ import { profile, type PortfolioProject } from "@/lib/portfolio";
 import { matchesProjectFilter, projectFilters, type ProjectFilter } from "@/lib/project-filters";
 import { parseProjectsResponse } from "@/lib/portfolio-project-response";
 import { getProjectViewState } from "@/lib/project-view-state";
+import { WindowBar } from "@/components/window-bar";
 import styles from "./portfolio-home.module.css";
 
 function videoEmbedUrl(value: string) {
@@ -48,7 +49,8 @@ export function ProjectGallery({ initialProjects }: { initialProjects: Portfolio
   }
 
   return (
-    <section aria-labelledby="portfolio-title" className={`${styles.wrap} ${styles.portfolio}`} id="portfolio">
+    <section aria-labelledby="portfolio-title" className={`${styles.wrap} ${styles.portfolio}`} data-reveal id="portfolio">
+      <WindowBar label="projetos/" tone="ink" />
       <div>
         <h2 className={styles.sectionTitle} id="portfolio-title"><mark>Projetos</mark></h2>
         <div className={styles.portfolioLayout}>
@@ -93,7 +95,7 @@ function ProjectCard({ project }: { project: PortfolioProject }) {
   const hasMedia = project.screenshots.length > 0 || Boolean(project.demoVideoUrl);
 
   return (
-    <article className={styles.project}>
+    <article className={styles.project} data-reveal>
       {project.image ? <Image alt={`Prévia do projeto ${project.title}`} className={styles.projectImage} fill priority sizes="(min-width: 900px) 220px, (min-width: 640px) 30vw, 42vw" src={project.image} style={{ objectPosition: project.imagePosition ?? "center" }} /> : null}
       <div className={styles.projectDetails}>
         <span className={styles.projectStatus}>{project.status}</span>
