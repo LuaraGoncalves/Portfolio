@@ -19,14 +19,13 @@ const project = {
   demoVideoUrl: null
 };
 
-test("shows a project in the matching web and development filters", () => {
-  assert.equal(matchesProjectFilter(project, "web"), true);
-  assert.equal(matchesProjectFilter(project, "development"), true);
+test("shows a project in the matching front-end and back-end filters", () => {
+  assert.equal(matchesProjectFilter(project, "frontend"), true);
+  assert.equal(matchesProjectFilter(project, "backend"), true);
 });
 
 test("does not show a project in unrelated categories", () => {
-  assert.equal(matchesProjectFilter(project, "wordpress"), false);
-  assert.equal(matchesProjectFilter(project, "copywriting"), false);
+  assert.equal(matchesProjectFilter(project, "database"), false);
 });
 
 test("the all filter keeps any project", () => {

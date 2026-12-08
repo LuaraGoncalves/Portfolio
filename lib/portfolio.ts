@@ -16,7 +16,7 @@ export const profile = {
   name: "Luara",
   fullName: "Luara",
   role: "Desenvolvedora Back-End .NET e Java",
-  photoUrl: "/projects/foto-perfil.jpg",
+  photoUrl: "/projects/luara-perfil.jpg",
   email: "luara.goncalvesrocha@outlook.com",
   location: "Brasil",
   githubUrl: "https://github.com/LuaraGoncalves",
@@ -75,15 +75,15 @@ export const skillGroups = [
 
 export const mainTools = [
   { name: "C#", short: "C#", color: "#9b4f96", ink: "#fff" },
-  { name: ".NET", short: ".N", color: "#512bd4", ink: "#fff" },
-  { name: "Java", short: "Jv", color: "#e76f00", ink: "#fff" },
-  { name: "Spring Boot", short: "Sp", color: "#6db33f", ink: "#fff" },
+  { name: ".NET", short: ".NET", color: "#512bd4", ink: "#fff" },
+  { name: "Java", short: "Java", color: "#e76f00", ink: "#fff" },
+  { name: "Spring Boot", short: "Spring", color: "#6db33f", ink: "#fff" },
   { name: "SQL Server", short: "SQL", color: "#cc2927", ink: "#fff" },
-  { name: "PostgreSQL", short: "Pg", color: "#336791", ink: "#fff" },
-  { name: "MySQL", short: "My", color: "#00758f", ink: "#fff" },
-  { name: "Docker", short: "Dk", color: "#2496ed", ink: "#fff" },
+  { name: "PostgreSQL", short: "PG", color: "#336791", ink: "#fff" },
+  { name: "MySQL", short: "MySQL", color: "#00758f", ink: "#fff" },
+  { name: "Docker", short: "Docker", color: "#2496ed", ink: "#fff" },
   { name: "Git", short: "Git", color: "#f05032", ink: "#fff" },
-  { name: "React", short: "Re", color: "#20232a", ink: "#61dafb" },
+  { name: "React", short: "React", color: "#20232a", ink: "#61dafb" },
   { name: "TypeScript", short: "TS", color: "#3178c6", ink: "#fff" },
   { name: "Vue.js", short: "Vue", color: "#35495e", ink: "#42b883" }
 ];

@@ -27,7 +27,7 @@ function videoEmbedUrl(value: string) {
 
 export function ProjectGallery({ initialProjects }: { initialProjects: PortfolioProject[] | null }) {
   const [projects, setProjects] = useState(initialProjects);
-  const [activeFilter, setActiveFilter] = useState<ProjectFilter>("web");
+  const [activeFilter, setActiveFilter] = useState<ProjectFilter>("all");
   const [loading, setLoading] = useState(false);
   const visibleProjects = useMemo(() => projects?.filter((project) => matchesProjectFilter(project, activeFilter)) ?? [], [projects, activeFilter]);
   const state = getProjectViewState(projects, loading);
