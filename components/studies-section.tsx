@@ -2,20 +2,20 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { Check, Copy, ExternalLink } from "lucide-react";
+import { Check, Copy, ExternalLink, Github } from "lucide-react";
 
 import { WindowBar } from "@/components/window-bar";
-import { studies, type StudyNote } from "@/lib/studies";
+import type { StudyNote } from "@/lib/studies";
 import styles from "./portfolio-home.module.css";
 
 const allTopics = "Todos";
 
-export function StudiesSection() {
-  const topics = useMemo(() => [allTopics, ...new Set(studies.map((study) => study.topic))], []);
+export function StudiesSection({ notes }: { notes: StudyNote[] }) {
+  const topics = useMemo(() => [allTopics, ...new Set(notes.map((study) => study.topic))], [notes]);
   const [active, setActive] = useState(allTopics);
-  const visible = active === allTopics ? studies : studies.filter((study) => study.topic === active);
+  const visible = active === allTopics ? notes : notes.filter((study) => study.topic === active);
 
-  if (studies.length === 0) return null;
+  if (notes.length === 0) return null;
 
   return (
     <section aria-labelledby="studies-title" className={`${styles.wrap} ${styles.studies}`} data-reveal id="estudos">
@@ -35,7 +35,7 @@ export function StudiesSection() {
         )}
       </div>
       <ul className={styles.studyGrid}>
-        {visible.map((study) => <StudyCard key={study.title} study={study} />)}
+        {visible.map((study) => <StudyCard key={study.id ?? study.title} study={study} />)}
       </ul>
     </section>
   );
@@ -70,7 +70,9 @@ function StudyCard({ study }: { study: StudyNote }) {
       </div>
       {study.link && (
         <Link className={styles.studyLink} href={study.link} rel="noreferrer" target="_blank">
-          Ver material completo <ExternalLink aria-hidden="true" />
+          {study.source === "gist"
+            ? <><Github aria-hidden="true" /> Ver no GitHub</>
+            : <>Ver material completo <ExternalLink aria-hidden="true" /></>}
         </Link>
       )}
     </li>

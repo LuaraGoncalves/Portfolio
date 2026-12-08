@@ -10,6 +10,8 @@
  * - link:     opcional, um endereço para o material completo (GitHub, artigo…)
  */
 export type StudyNote = {
+  id?: string;
+  source?: "local" | "gist";
   topic: string;
   title: string;
   note: string;

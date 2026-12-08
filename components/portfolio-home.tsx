@@ -14,12 +14,15 @@ import { SiteFooter } from "@/components/site-footer";
 import { MotionEffects } from "@/components/motion-effects";
 import { TechMarquee } from "@/components/tech-marquee";
 import type { PortfolioProject } from "@/lib/portfolio";
+import type { StudyNote } from "@/lib/studies";
 import styles from "./portfolio-home.module.css";
 
 export default function PortfolioHome({
-  initialProjects
+  initialProjects,
+  studies
 }: {
   initialProjects: PortfolioProject[] | null;
+  studies: StudyNote[];
 }) {
   return (
     <main className={styles.page} data-motion-root>
@@ -31,7 +34,7 @@ export default function PortfolioHome({
       <WhySection />
       <CoursesSection />
       <ProjectGallery initialProjects={initialProjects} />
-      <StudiesSection />
+      <StudiesSection notes={studies} />
       <ContactSection />
       <SiteFooter />
       <Link aria-label="Voltar ao início" className={styles.backTop} href="#home"><ArrowUp aria-hidden="true" /></Link>

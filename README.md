@@ -76,6 +76,21 @@ use `UPDATE projects SET ... WHERE "Id" = 'ID-DO-PROJETO';`. Para sair do banco,
 digite `\q`. Não existe painel administrativo; mantenha o acesso ao banco
 restrito.
 
+## Estudos (anotações de código)
+
+A seção Estudos junta duas fontes:
+
+- **Gists do GitHub:** crie um Gist **público** em https://gist.github.com e
+  coloque `#estudo` na descrição. Formato da descrição:
+  `Título | explicação curta #estudo` (a explicação é opcional). O primeiro
+  arquivo de código vira o trecho do cartão e a linguagem vira o filtro.
+  O site busca os Gists de novo a cada 1 hora; não precisa recompilar.
+- **Arquivo local:** `lib/studies.ts`, para anotações fixas (essas exigem
+  `docker compose up --build -d` depois de editar).
+
+Opcional: defina `GITHUB_TOKEN` (token somente leitura) no ambiente do
+frontend para aumentar o limite de consultas ao GitHub.
+
 ## Testes e verificações
 
 ```bash
