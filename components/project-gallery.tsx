@@ -3,10 +3,19 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { Code2, ExternalLink, Github, RefreshCw } from "lucide-react";
+import { Code2, ExternalLink, Github, RefreshCw, Search, X } from "lucide-react";
 
 import { profile, type PortfolioProject } from "@/lib/portfolio";
-import { matchesProjectFilter, projectFilters, type ProjectFilter } from "@/lib/project-filters";
+import {
+  collectStatuses,
+  collectTechs,
+  emptyProjectQuery,
+  filterProjects,
+  isQueryActive,
+  matchesProjectFilter,
+  projectFilters,
+  type ProjectQuery
+} from "@/lib/project-filters";
 import { parseProjectsResponse } from "@/lib/portfolio-project-response";
 import { getProjectViewState } from "@/lib/project-view-state";
 import { WindowBar } from "@/components/window-bar";
@@ -27,10 +36,12 @@ function videoEmbedUrl(value: string) {
 
 export function ProjectGallery({ initialProjects }: { initialProjects: PortfolioProject[] | null }) {
   const [projects, setProjects] = useState(initialProjects);
-  const [activeFilter, setActiveFilter] = useState<ProjectFilter>("all");
+  const [query, setQuery] = useState<ProjectQuery>(emptyProjectQuery);
   const [loading, setLoading] = useState(false);
-  const visibleProjects = useMemo(() => projects?.filter((project) => matchesProjectFilter(project, activeFilter)) ?? [], [projects, activeFilter]);
+  const visibleProjects = useMemo(() => (projects ? filterProjects(projects, query) : []), [projects, query]);
   const state = getProjectViewState(projects, loading);
+  const hasProjects = state === "ready" && Boolean(projects?.length);
+  const clear = () => setQuery(emptyProjectQuery);
 
   async function reloadProjects() {
     setLoading(true);
@@ -54,11 +65,9 @@ export function ProjectGallery({ initialProjects }: { initialProjects: Portfolio
       <div>
         <h2 className={styles.sectionTitle} id="portfolio-title"><mark>Projetos</mark></h2>
         <div className={styles.portfolioLayout}>
-          <div aria-label="Filtrar projetos" className={styles.filters} role="group">
-            {projectFilters.map(({ id, label }) => (
-              <button aria-pressed={activeFilter === id} className={activeFilter === id ? styles.activeFilter : undefined} key={id} onClick={() => setActiveFilter(id)} type="button">{label}</button>
-            ))}
-          </div>
+          {hasProjects && projects && (
+            <ProjectFilters projects={projects} query={query} resultCount={visibleProjects.length} setQuery={setQuery} />
+          )}
           <div aria-live="polite" className={styles.projects}>
             {state === "loading" ? (
               <div className={styles.projectMessage}><RefreshCw aria-hidden="true" className={styles.spinner} /><p role="status">Buscando projetos no servidor…</p></div>
@@ -79,14 +88,108 @@ export function ProjectGallery({ initialProjects }: { initialProjects: Portfolio
             ) : (
               <div className={styles.projectMessage}>
                 <Code2 aria-hidden="true" />
-                <p>Nenhum projeto nesta categoria. Escolha outro filtro para ver os projetos publicados.</p>
-                <button className={styles.retry} onClick={() => setActiveFilter("all")} type="button">Ver todos</button>
+                <p>Nenhum projeto com esses filtros. Tente tirar algum filtro para ver mais projetos.</p>
+                <button className={styles.retry} onClick={clear} type="button">Limpar filtros</button>
               </div>
             )}
           </div>
         </div>
       </div>
     </section>
+  );
+}
+
+const visibleTechLimit = 14;
+
+function ProjectFilters({
+  projects,
+  query,
+  resultCount,
+  setQuery
+}: {
+  projects: PortfolioProject[];
+  query: ProjectQuery;
+  resultCount: number;
+  setQuery: (update: (current: ProjectQuery) => ProjectQuery) => void;
+}) {
+  const [showAllTechs, setShowAllTechs] = useState(false);
+  const techs = useMemo(() => collectTechs(projects), [projects]);
+  const statuses = useMemo(() => collectStatuses(projects), [projects]);
+  const shownTechs = showAllTechs ? techs : techs.slice(0, visibleTechLimit);
+  const selected = new Set(query.techs.map((tech) => tech.toLowerCase()));
+
+  function toggleTech(label: string) {
+    setQuery((current) => {
+      const isOn = current.techs.some((tech) => tech.toLowerCase() === label.toLowerCase());
+      return { ...current, techs: isOn ? current.techs.filter((tech) => tech.toLowerCase() !== label.toLowerCase()) : [...current.techs, label] };
+    });
+  }
+
+  return (
+    <div className={styles.filterPanel}>
+      <div className={styles.filterTop}>
+        <label className={styles.searchBox}>
+          <Search aria-hidden="true" />
+          <span className={styles.srOnly}>Buscar projetos</span>
+          <input
+            onChange={(event) => setQuery((current) => ({ ...current, search: event.target.value }))}
+            placeholder="Buscar por nome, descrição ou tecnologia…"
+            type="search"
+            value={query.search}
+          />
+        </label>
+        {statuses.length > 1 && (
+          <label className={styles.statusSelect}>
+            <span className={styles.srOnly}>Status do projeto</span>
+            <select onChange={(event) => setQuery((current) => ({ ...current, status: event.target.value || null }))} value={query.status ?? ""}>
+              <option value="">Todos os status</option>
+              {statuses.map((status) => <option key={status} value={status}>{status}</option>)}
+            </select>
+          </label>
+        )}
+        <p aria-live="polite" className={styles.resultCount}>
+          {resultCount} {resultCount === 1 ? "projeto" : "projetos"}
+        </p>
+        {isQueryActive(query) && (
+          <button className={styles.clearFilters} onClick={() => setQuery(() => emptyProjectQuery)} type="button">
+            <X aria-hidden="true" /> Limpar
+          </button>
+        )}
+      </div>
+
+      <div aria-label="Filtrar por área" className={styles.filters} role="group">
+        {projectFilters.map(({ id, label }) => {
+          const count = id === "all" ? projects.length : projects.filter((project) => matchesProjectFilter(project, id)).length;
+          if (id !== "all" && count === 0) return null;
+          return (
+            <button aria-pressed={query.category === id} className={query.category === id ? styles.activeFilter : undefined} key={id} onClick={() => setQuery((current) => ({ ...current, category: id }))} type="button">
+              {label} <span className={styles.filterCount}>{count}</span>
+            </button>
+          );
+        })}
+      </div>
+
+      {techs.length > 0 && (
+        <div className={styles.techFilter}>
+          <span className={styles.techFilterLabel}>Tecnologias</span>
+          <div aria-label="Filtrar por tecnologia" className={styles.techChips} role="group">
+            {shownTechs.map(({ label, count }) => {
+              const isOn = selected.has(label.toLowerCase());
+              return (
+                <button aria-pressed={isOn} className={isOn ? styles.techChipOn : undefined} key={label} onClick={() => toggleTech(label)} type="button">
+                  {label} <span className={styles.filterCount}>{count}</span>
+                </button>
+              );
+            })}
+            {techs.length > visibleTechLimit && (
+              <button className={styles.moreTechs} onClick={() => setShowAllTechs((value) => !value)} type="button">
+                {showAllTechs ? "ver menos" : `+ ${techs.length - visibleTechLimit} tecnologias`}
+              </button>
+            )}
+          </div>
+        </div>
+      )}
+    </div>
   );
 }
 
