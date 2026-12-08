@@ -9,7 +9,7 @@ export function SiteFooter() {
       <Link className={styles.logo} href="#home">{profile.name.toLowerCase()}<span>.dev</span></Link>
       <span className={styles.copyright}>© {new Date().getFullYear()} {profile.fullName} · Todos os direitos reservados.</span>
       <nav aria-label="Links do rodapé" className={styles.footerLinks}>
-        <Link href="#home">Início</Link><Link href="#about">Sobre</Link><Link href="#portfolio">Portfólio</Link><Link href="#contact">Contato</Link>
+        <Link href="#home">Início</Link><Link href="#about">Sobre</Link><Link href="#portfolio">Portfólio</Link><Link href="#estudos">Estudos</Link><Link href="#contact">Contato</Link>
       </nav>
     </footer>
   );

@@ -1,18 +1,18 @@
 import type { PortfolioProject } from "@/lib/portfolio";
 
-export type ProjectFilter = "all" | "web" | "development" | "graphic" | "wordpress" | "copywriting";
+export type ProjectFilter = "all" | "backend" | "frontend" | "database";
 
 export const projectFilters: { id: ProjectFilter; label: string }[] = [
-  { id: "all", label: "Todos" }, { id: "web", label: "Web Design" },
-  { id: "development", label: "Development" }, { id: "graphic", label: "Graphic Design" },
-  { id: "wordpress", label: "WordPress" }, { id: "copywriting", label: "Copywriting" }
+  { id: "all", label: "Todos" },
+  { id: "backend", label: "Back-End" },
+  { id: "frontend", label: "Front-End" },
+  { id: "database", label: "Banco de dados" }
 ];
 
 const filterTerms: Record<Exclude<ProjectFilter, "all">, string[]> = {
-  web: ["web", "front", "react", "next", "vue", "typescript", "javascript", "html", "css"],
-  development: ["development", "back", "c#", ".net", "asp.net", "java", "spring", "python", "node", "api", "rest"],
-  graphic: ["graphic", "figma", "illustration", "branding"],
-  wordpress: ["wordpress"], copywriting: ["copywriting", "content writing"]
+  backend: ["back", "c#", ".net", "asp.net", "java", "spring", "python", "node", "api", "rest"],
+  frontend: ["front", "react", "next", "vue", "typescript", "javascript", "html", "css", "tailwind"],
+  database: ["sql", "postgres", "mysql", "entity framework", "prisma", "banco"]
 };
 
 export function matchesProjectFilter(project: PortfolioProject, filter: ProjectFilter) {

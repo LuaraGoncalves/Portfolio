@@ -2,53 +2,46 @@
 
 ## Visual World
 
-The portfolio follows the supplied charcoal and sand interface: a compact
-centered header, a two-column introduction, a broad biography and skill panel,
-a filtered square project gallery, and a split contact panel.
+A warm, illustrated portfolio that mixes three references: an illustrator's
+cover page (big rounded title, sparkles, soft blobs), a retro personal web page
+(window title bars, pill tabs) and a scrapbook (polaroid photo, tape, paper
+clip, sticky notes, ticket-shaped course cards).
 
 ## Color and Material
 
-- Dark mode is the primary presentation: charcoal `#1b1c22`, slate panels
-  `#252630`, pale text, gold `#b8a16a`, sand `#d7bda0`, and quiet gray borders.
-- Light mode remains available as an accessibility and personal-preference
-  option, with warm ivory surfaces and dark readable text.
-- Signal colors follow each theme while preserving contrast for links, key
-  technologies, focus, and interaction states.
-- Project images stay photographic or come from the actual project; never use
-  generated portraits or invented project artwork as biography.
+- Dark olive-brown page `#2c2824` with a faint dot pattern; panels `#4a4236`.
+- Cream paper `#efe5cc` for reading surfaces, dark ink `#2f2a24`.
+- Accents: yellow `#f5d65b`, wine `#7b3236`, sage `#8c9a6e`; pastel lavender,
+  pink and mint only as small decorations.
+- Headings use a light highlighter stroke, never a full colored block.
 
 ## Typography
 
-Geist Sans carries the name, headings, and paragraphs to match the supplied
-interface. Geist Mono is reserved for technology labels and compact metadata.
-Body copy remains comfortably readable.
+- Fredoka: cover title, logo, card titles.
+- DM Serif Display: section titles and the name in "Sobre".
+- Caveat: short handwritten kickers and captions only.
+- Geist Sans for body text; Geist Mono for code and window bar labels.
 
 ## Composition
 
-- Centered navigation and a split introduction with an initials portrait mark.
-- Biography and skill chips sit in a broad panel, with education details kept
-  in the same reading flow.
-- Projects use a vertical filter on wide screens and square cards; empty, loading,
-  and error states remain honest when the API has no project records.
-- Contact details and the mail form sit side by side on wide screens and stack
-  on narrow screens.
-- Project cards derive their content from the backend. Empty, loading, and error
-  states remain designed and honest.
-
-## Components and Interaction
-
-Use restrained rounded panels, tonal borders, and sand and gold accents. Links
-underline on hover, buttons expose visible focus, and missing project links
-remain disabled. The mobile navigation wraps into a compact grid.
+Header with pill tabs that follow the section on screen → cover with typed code
+window → tech marquee → Sobre (polaroid + bio) → Habilidades (grouped skills +
+tool tiles) → Por que trabalhar comigo? (three sticky notes) → Cursos →
+Projetos (filters: Todos, Back-End, Front-End, Banco de dados) → Estudos
+(notebook paper with code notes from `lib/studies.ts`, topic filter, copy
+button) → Contato.
+Every panel carries a retro window bar.
 
 ## Motion and Accessibility
 
-Use one entrance in the hero. Avoid repeated scroll-triggered reveals. Honor
-reduced-motion preferences, keep semantic headings and form labels, and expose
-loading and error changes to assistive technology.
+- Cover: letters pop in, code types line by line, light follows the pointer.
+- Sections fade up once when they enter the screen.
+- Hover feedback on letters, buttons, notes, polaroid, tiles and project cards.
+- No constant motion on content blocks; the marquee pauses on hover.
+- With reduced motion, everything is shown without animation.
 
 ## Responsive Rules
 
-The hero and section headers become two-column editorial compositions on wide
-screens. Mobile uses a three-column navigation grid, a stacked hero, and two
-columns for compact facts. Avoid horizontal page scrolling at all widths.
+Two-column panels stack under 860px. Under 600px the "início" tab is hidden
+(the logo goes home), skill groups stack and course cards wrap. No horizontal
+scrolling at any width.

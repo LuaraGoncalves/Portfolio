@@ -22,12 +22,9 @@ export function HeroSection() {
       <span aria-hidden="true" className={styles.spotlight} />
       <span aria-hidden="true" className={`${styles.blob} ${styles.blobA}`} />
       <span aria-hidden="true" className={`${styles.blob} ${styles.blobB}`} />
-      <span aria-hidden="true" className={`${styles.blob} ${styles.blobC}`} />
       <Sparkle className={`${styles.sparkle} ${styles.s1}`} />
       <Sparkle className={`${styles.sparkle} ${styles.s2}`} />
-      <Sparkle className={`${styles.sparkle} ${styles.s3}`} />
       <Sparkle className={`${styles.sparkle} ${styles.s4}`} />
-      <Sparkle className={`${styles.sparkle} ${styles.s5}`} />
 
       <p className={styles.status}><span aria-hidden="true" /> Disponível para novos projetos</p>
 
