@@ -3,14 +3,13 @@ import { GeistMono } from "geist/font/mono";
 import { GeistSans } from "geist/font/sans";
 import { Caveat, DM_Serif_Display, Fredoka } from "next/font/google";
 
+import { siteUrl } from "@/lib/site/site-url";
 import { profile } from "@/lib/content/portfolio";
 import "./globals.css";
 
 const fredoka = Fredoka({ subsets: ["latin"], weight: ["500", "600", "700"], variable: "--font-display" });
 const caveat = Caveat({ subsets: ["latin"], weight: ["600", "700"], variable: "--font-script" });
 const serif = DM_Serif_Display({ subsets: ["latin"], weight: "400", style: ["normal", "italic"], variable: "--font-serif" });
-
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL;
 
 export const metadata: Metadata = {
   ...(siteUrl ? { metadataBase: new URL(siteUrl) } : {}),
