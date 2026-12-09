@@ -1,16 +1,33 @@
 import type { Metadata } from "next";
 import { GeistMono } from "geist/font/mono";
 import { GeistSans } from "geist/font/sans";
-import { Caveat, DM_Serif_Display, Fredoka } from "next/font/google";
+import localFont from "next/font/local";
 
+import { siteUrl } from "@/lib/site/site-url";
 import { profile } from "@/lib/content/portfolio";
 import "./globals.css";
 
-const fredoka = Fredoka({ subsets: ["latin"], weight: ["500", "600", "700"], variable: "--font-display" });
-const caveat = Caveat({ subsets: ["latin"], weight: ["600", "700"], variable: "--font-script" });
-const serif = DM_Serif_Display({ subsets: ["latin"], weight: "400", style: ["normal", "italic"], variable: "--font-serif" });
-
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL;
+// Fontes guardadas no projeto (app/fonts) para o build não depender do Google Fonts.
+const fredoka = localFont({
+  src: "./fonts/fredoka.woff2",
+  weight: "300 700",
+  variable: "--font-display",
+  display: "swap"
+});
+const caveat = localFont({
+  src: "./fonts/caveat.woff2",
+  weight: "400 700",
+  variable: "--font-script",
+  display: "swap"
+});
+const serif = localFont({
+  src: [
+    { path: "./fonts/dm-serif-display.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/dm-serif-display-italic.woff2", weight: "400", style: "italic" }
+  ],
+  variable: "--font-serif",
+  display: "swap"
+});
 
 export const metadata: Metadata = {
   ...(siteUrl ? { metadataBase: new URL(siteUrl) } : {}),
